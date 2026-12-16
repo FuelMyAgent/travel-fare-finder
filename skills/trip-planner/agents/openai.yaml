@@ -1,0 +1,14 @@
+# Generated copy of the Claude plugin file; edit the original in commands/ or agents/ and regenerate.
+interface:
+  display_name: "Trip Planner"
+  short_description: "Fares, stays, food, events and alerts in one plan"
+  brand_color: "#C2410C"
+  default_prompt: "Use $trip-planner to plan a weekend in Munich from Berlin on 14 to 16 March."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "travel-data"
+      description: "Apify's hosted MCP server limited to FuelMyAgent's Actors (sign in with Apify)"
+      transport: "streamable_http"
+      url: "https://mcp.apify.com/?tools=muhammadafzal/deutsche-bahn-train-tickets-connections-scraper,muhammadafzal/sncf-train-ticket-connection-scraper,muhammadafzal/trenitalia-train-ticket-connection-scraper,muhammadafzal/italo-scraper,muhammadafzal/national-rail-train-ticket-connection-scraper,muhammadafzal/sj-train-tickets-connections-scraper,muhammadafzal/flixbus-route-price-scraper,muhammadafzal/us-intercity-rail-bus-scraper,muhammadafzal/google-flights-scraper-api,muhammadafzal/momondo-flight-prices-scraper,muhammadafzal/ourairports-global-airport-database-scraper,muhammadafzal/hostelz-hostel-listings-scraper,muhammadafzal/tripadvisor-review-hospitality-leads,muhammadafzal/opentable-scraper,muhammadafzal/tabelog-japan-restaurant-scraper,muhammadafzal/eventbrite-event-scraper,muhammadafzal/google-events,muhammadafzal/alltrails-scraper,muhammadafzal/openchargemap-ev-station-scraper,muhammadafzal/gdacs-disaster-alerts-scraper"

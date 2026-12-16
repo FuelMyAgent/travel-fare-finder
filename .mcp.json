@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "travel-data": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=muhammadafzal/deutsche-bahn-train-tickets-connections-scraper,muhammadafzal/sncf-train-ticket-connection-scraper,muhammadafzal/trenitalia-train-ticket-connection-scraper,muhammadafzal/italo-scraper,muhammadafzal/national-rail-train-ticket-connection-scraper,muhammadafzal/sj-train-tickets-connections-scraper,muhammadafzal/flixbus-route-price-scraper,muhammadafzal/us-intercity-rail-bus-scraper,muhammadafzal/google-flights-scraper-api,muhammadafzal/momondo-flight-prices-scraper,muhammadafzal/ourairports-global-airport-database-scraper,muhammadafzal/hostelz-hostel-listings-scraper,muhammadafzal/tripadvisor-review-hospitality-leads,muhammadafzal/opentable-scraper,muhammadafzal/tabelog-japan-restaurant-scraper,muhammadafzal/eventbrite-event-scraper,muhammadafzal/google-events,muhammadafzal/alltrails-scraper,muhammadafzal/openchargemap-ev-station-scraper,muhammadafzal/gdacs-disaster-alerts-scraper"
+    }
+  }
+}

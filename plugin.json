@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "travel-fare-finder",
+  "version": "1.0.0",
+  "description": "Compare travel fares and plan trips from your AI agent: train fares and timetables from Deutsche Bahn, SNCF, Trenitalia, Italo, National Rail and SJ; buses on FlixBus, Greyhound and Megabus (with Amtrak times); flights on Google Flights and Momondo deals; the cheapest day over a range of dates; hostels and hotel ratings; restaurants on OpenTable, Tabelog and Tripadvisor; events, hikes and attractions; EV chargers along a road trip; and GDACS disaster alerts for the destination, combined into one dated trip plan. Every price shows when it was fetched; the plugin finds and compares only and never books, pays or enters personal details. Pay per result on your Apify account.",
+  "author": {
+    "name": "FuelMyAgent",
+    "email": "info@fuelmyagent.com",
+    "url": "https://fuelmyagent.com"
+  },
+  "homepage": "https://github.com/FuelMyAgent/travel-fare-finder#readme",
+  "repository": "https://github.com/FuelMyAgent/travel-fare-finder",
+  "license": "MIT",
+  "keywords": [
+    "travel",
+    "train tickets",
+    "bus tickets",
+    "flight prices",
+    "fare comparison",
+    "cheapest day",
+    "trip planner",
+    "itinerary",
+    "deutsche bahn",
+    "sncf",
+    "trenitalia",
+    "national rail",
+    "flixbus",
+    "greyhound",
+    "google flights",
+    "hostels",
+    "restaurants",
+    "things to do",
+    "ev charging",
+    "apify"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "travel-data": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}

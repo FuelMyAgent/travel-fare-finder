@@ -1,0 +1,28 @@
+{
+  "name": "fuelmyagent-travel",
+  "owner": {
+    "name": "FuelMyAgent",
+    "email": "info@fuelmyagent.com"
+  },
+  "description": "FuelMyAgent plugins for Claude: travel fare finder.",
+  "plugins": [
+    {
+      "name": "travel-fare-finder",
+      "source": "./",
+      "description": "Travel Fare Finder: compare train, bus and flight fares across European rail operators, FlixBus, US buses, Google Flights and Momondo, find the cheapest day, and plan trips with stays, restaurants, events, EV charging and disaster alerts inside Claude. Finds and compares only; never books. Pay per result on Apify.",
+      "category": "productivity",
+      "tags": [
+        "travel",
+        "train tickets",
+        "bus tickets",
+        "flight prices",
+        "fare comparison",
+        "cheapest day",
+        "trip planner",
+        "hostels",
+        "ev charging",
+        "itinerary"
+      ]
+    }
+  ]
+}

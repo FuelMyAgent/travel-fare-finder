@@ -1,0 +1,15 @@
+{
+  "name": "travel-fare-finder",
+  "version": "1.0.0",
+  "description": "Compare travel fares and plan trips from your AI agent: train fares and timetables from Deutsche Bahn, SNCF, Trenitalia, Italo, National Rail and SJ; buses on FlixBus, Greyhound and Megabus (with Amtrak times); flights on Google Flights and Momondo deals; the cheapest day over a range of dates; hostels and hotel ratings; restaurants on OpenTable, Tabelog and Tripadvisor; events, hikes and attractions; EV chargers along a road trip; and GDACS disaster alerts for the destination, combined into one dated trip plan. Every price shows when it was fetched; the plugin finds and compares only and never books, pays or enters personal details. Pay per result on your Apify account.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "travel-data": {
+      "url": "https://mcp.apify.com/?tools=muhammadafzal/deutsche-bahn-train-tickets-connections-scraper,muhammadafzal/sncf-train-ticket-connection-scraper,muhammadafzal/trenitalia-train-ticket-connection-scraper,muhammadafzal/italo-scraper,muhammadafzal/national-rail-train-ticket-connection-scraper,muhammadafzal/sj-train-tickets-connections-scraper,muhammadafzal/flixbus-route-price-scraper,muhammadafzal/us-intercity-rail-bus-scraper,muhammadafzal/google-flights-scraper-api,muhammadafzal/momondo-flight-prices-scraper,muhammadafzal/ourairports-global-airport-database-scraper,muhammadafzal/hostelz-hostel-listings-scraper,muhammadafzal/tripadvisor-review-hospitality-leads,muhammadafzal/opentable-scraper,muhammadafzal/tabelog-japan-restaurant-scraper,muhammadafzal/eventbrite-event-scraper,muhammadafzal/google-events,muhammadafzal/alltrails-scraper,muhammadafzal/openchargemap-ev-station-scraper,muhammadafzal/gdacs-disaster-alerts-scraper",
+      "type": "http",
+      "oauth": {
+        "enabled": true
+      }
+    }
+  }
+}
