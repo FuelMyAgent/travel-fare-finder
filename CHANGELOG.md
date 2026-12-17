@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.1 (2026-12-17)
+
+- Contract fixes from a paid live smoke test that ran every Actor once with a result cap of 1 (19 of 20 returned rows with the fields the plugin reads).
+- US intercity: departure and arrival times carry the local UTC offset; the contract said they had none. Its `sourceUrl` is an API endpoint and is never shown.
+- Trenitalia: `fareOffers[]` key names are now listed (`service`, `offer`, `price`, `availableSeats`, `status`, `refundable`, `changeable`), and an `availableSeats` of 32767 (no seat limit, as on unreserved regional trains) is never shown as seats left. `searchedAt` is UTC.
+- Tripadvisor `scrapedAt` is UTC. Deutsche Bahn `ticketOffers[].conditions` is a list of text lines. National Rail times are written with `Z` in winter.
+- Hostelz: `priceText` can be null; the hostel table then says "not shown".
+- Tabelog: `cuisine` is a list and English pages write budgets as "JPY 1,000 - JPY 1,999".
+- SNCF: Apify refuses to start it when a caller sets its own run charge limit below USD 0.25.
+- Google Flights: when it returns no fares on a route that clearly has flights, the fare skill says so and offers Momondo's published deals. In the smoke test it returned no fares on two busy US routes (an Actor problem, not fixed here).
+
 ## 1.0.0 (2026-12-17)
 
 - First release under FuelMyAgent, wrapping 20 Apify Actors through Apify's hosted MCP server (`travel-data`).

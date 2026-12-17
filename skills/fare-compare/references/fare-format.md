@@ -17,7 +17,7 @@ One row per departure (per train or bus or flight option), in this order. Leave 
 | Changes | `changes`, `transfers`, `stops`; "direct" for 0 |
 | Fare | the price shown for the passengers searched, with currency, and the fare name or class when the row has one (`ticketOffers[].name`, `fares[].className`, `fareOffers[]`, `travelClass`, `fareType`, `cheapestFare.ticketName`) |
 | Basis | per adult / total for the party searched / round-trip total / "from" price / basis not stated, as the contract states |
-| Seats | seats or availability as the row shows it (`availableSeats`, `availability`, `fares[].availabilityText`, `seatsLeft`, `capacity`, `loadFactor`); otherwise leave empty |
+| Seats | seats or availability as the row shows it (`availableSeats`, `availability`, `fares[].availabilityText`, `seatsLeft`, `capacity`, `loadFactor`); otherwise leave empty. A Trenitalia `availableSeats` of 32767 means no seat limit is shown: leave Seats empty |
 | Link | the operator link the contract names (`bookingUrl`, `sourceUrl` for National Rail, `searchUrl` for Google Flights, `resultUrl` for Momondo) |
 | Fetched | the row's `searchedAt` or `scrapedAt`, as a time with its zone; one line under the table when every row of a source came from one run |
 
@@ -35,7 +35,7 @@ Which price to show:
 
 ## Normalize
 
-- Times: keep each row's local time and offset. Convert `scrapedAt` and `searchedAt` (UTC where the contract says so) to the user's time zone only when it is known; otherwise show UTC. Trenitalia's `searchedAt` and Tripadvisor's `scrapedAt` have no documented zone: show them as given.
+- Times: keep each row's local time and offset. Convert `scrapedAt` and `searchedAt` (UTC where the contract says so) to the user's time zone only when it is known; otherwise show UTC. Trenitalia's `searchedAt` and Tripadvisor's `scrapedAt` are not documented in their schemas but came back as UTC (ending in `Z`) in the 2026-12-17 smoke test: treat them as UTC when they end in `Z`, otherwise show them as given.
 - Prices: keep the source currency. Never convert silently (see `references/travel-rules.md`).
 - Duplicates: within one source, keep one row per `connectionId`, `tripId`, `fareId`, `flightId` or (operator, service, departure time). FlixBus can list the same bus twice for two stations in a city: keep both if the stations differ, and say so. Across sources, never merge rows (a Trenitalia and an Italo train are different trains).
 - Filters: apply the user's filters to every source after the run (time window, direct only, maximum price, class), and count what was removed.

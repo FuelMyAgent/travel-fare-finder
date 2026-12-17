@@ -28,7 +28,7 @@ Momondo shows deals it has already published per route, not a live search: say "
 - Show each price with its currency and its basis as the contract states it: per adult, total for the passengers searched, round-trip total, a "from" price, or "basis not stated". Never multiply a one-adult fare for a group, and never fill in a child, discount-card or railcard price the source did not return.
 - Show fees as the source gives them: FlixBus returns `price` before its platform fee and `priceWithPlatformFee` with it; show the fee-inclusive figure when it is there and say which one it is.
 - Never rank fares in different currencies as if they were the same. Show each in its own currency. If the user wants one ranking, convert with a rate the user gives, or with a rate clearly labelled "approximate, not from the source", and say the order could change.
-- Show times as local times at the station or airport with the offset or zone where the source gives one. The US intercity Actor's times have no offset (they are local); Google Flights gives clock times with "+1" for the next day.
+- Show times as local times at the station or airport with the offset or zone where the source gives one. The US intercity Actor's times are local with their UTC offset; Google Flights gives clock times with "+1" for the next day.
 - Never fill in a price, seat count, train number, rating, opening hours or date a row does not have. "Not shown" is an answer.
 - A row is what the operator's site showed at that moment. A canceled train, a delay or a sold-out fare is reported as the row says.
 - Say which operators were searched and which were not (see `references/operator-routing.md`). Never present one operator's cheapest fare as the cheapest on the route.

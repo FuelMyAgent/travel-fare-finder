@@ -33,7 +33,7 @@ Use Hostelz for budget and hostel stays, Tripadvisor for hotel ratings, both whe
 
 ## Answer format
 
-- **Hostels** table: Name, Area or neighborhood, Rating /10 (reviews), Price range (as Hostelz shows it), Link.
+- **Hostels** table: Name, Area or neighborhood, Rating /10 (reviews), Price range (as Hostelz shows it, or "not shown" when `priceText` is null), Link.
 - **Hotels** table: Name, Address, Rating /5 (reviews), Star breakdown when useful, Price level when shown, Link.
 - Then: "Listings fetched <time and zone>. Hostelz prices are the ranges shown on its pages, not prices for your dates; availability and prices must be checked on the property's or booking site's own page. Nothing has been booked." and "Apify cost: about USD X for N listings in M runs, billed to your Apify account," worked out from the price table.
 - When reviews were requested: a few short themes per property with counts ("3 of 3 recent reviews mention the location"), no reviewer names.
