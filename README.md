@@ -86,17 +86,17 @@ Not covered: trains in Spain, Portugal, the Netherlands, Belgium, Switzerland, A
 
 ## How to set it up
 
-1. In Claude Code, add the marketplace and install the plugin:
+1. Install the plugin. In Claude Code (2.1.292 or newer), one command adds the FuelMyAgent marketplace and installs it:
 
    ```bash
-   claude plugin marketplace add FuelMyAgent/travel-fare-finder
+   claude plugin install travel-fare-finder --marketplace FuelMyAgent/fuelmyagent
    ```
 
-   ```bash
-   claude plugin install travel-fare-finder@fuelmyagent-travel
-   ```
+   On an older version, run `claude plugin marketplace add FuelMyAgent/fuelmyagent`, then `claude plugin install travel-fare-finder@fuelmyagent`. Claude Code downloads plugins with Git, so Git must be installed.
 
-   In Claude chat and Cowork, add the same marketplace from Customize > Plugins once the plugin is listed there.
+   If you installed the plugin earlier from this repository, remove that copy first so it does not load twice; the [changelog](CHANGELOG.md) has the command.
+
+   In the Claude app (chat and Cowork), [open the plugin in Claude](https://claude.ai/customize/plugins/new?marketplace=FuelMyAgent%2Ffuelmyagent&plugin=travel-fare-finder). The **Add marketplace** window comes up with the address filled in: press **Sync**, then **Add** on the plugin. To do it by hand, open **Customize > Plugins**, choose **Add > Add marketplace > Add from a repository** and enter `FuelMyAgent/fuelmyagent`, then choose the plugin and press **Add**.
 2. Connect the **travel-data** server (in Claude, the plugin's **Connectors** tab; in Claude Code, `/mcp`). It is Apify's official MCP server (`mcp.apify.com`) limited to the plugin's 20 Actors, so a browser window opens for you to sign in or create a free Apify account. Free accounts include monthly usage credit, so you can try it without adding a card. Claude may note that the server is not a separately registered directory connector; that is expected, because it is Apify's hosted server rather than one FuelMyAgent runs.
 3. Ask for fares, the cheapest day, stays, restaurants, things to do, chargers or a trip plan.
 
@@ -119,18 +119,18 @@ The skills and the **travel-data** server are the same in every app; only the ma
 | Antigravity, Kiro, Devin, Factory Droid, Augment, Junie, Mistral Vibe | [More agents](#more-agents) | skills and travel-data server, plus commands and agent where the app supports them |
 | Any other agent with skills support | [More agents](#more-agents) | skills, plus the server URL added by hand |
 
-Version 1.0.1 passes the plugin validators of Claude Code 2.1.345 and Hermes Agent 1.0.3. The install commands below follow each app's published plugin format, with the same manifests FuelMyAgent ships for every plugin; they were not run in each app for this release.
+Version 1.0.2 passes the plugin validators of Claude Code 2.1.354 and Hermes Agent 1.0.3. On 2026-12-23 the install commands for Claude Code, Codex, GitHub Copilot CLI, Grok Build and Qwen Code were run, and the plugin installed in each. The commands for the other apps follow each app's published plugin format and were not run for this release.
 
 ### OpenAI Codex
 
 Needs Codex CLI 0.142 or newer (`codex update`). The Codex app uses the same settings, so the plugin appears there too.
 
 ```bash
-codex plugin marketplace add FuelMyAgent/travel-fare-finder
+codex plugin marketplace add FuelMyAgent/fuelmyagent
 ```
 
 ```bash
-codex plugin add travel-fare-finder@fuelmyagent-travel
+codex plugin add travel-fare-finder@fuelmyagent
 ```
 
 ```bash
@@ -147,16 +147,16 @@ gemini extensions install https://github.com/FuelMyAgent/travel-fare-finder
 
 When Gemini CLI first connects to the travel-data server it opens Apify's sign-in page in your browser; if it does not, run `/mcp auth travel-data` inside Gemini CLI. The extension adds the skills, the `/compare-fares`, `/cheapest-day`, `/stays`, `/restaurants`, `/things-to-do`, `/ev-charging` and `/plan-trip` commands and the trip-report-writer subagent. Update it later with `gemini extensions update travel-fare-finder`.
 
-Qwen Code installs the same extension: `qwen extensions install FuelMyAgent/travel-fare-finder`.
+Qwen Code installs the same extension: `qwen extensions install FuelMyAgent/travel-fare-finder:travel-fare-finder`.
 
 ### GitHub Copilot CLI and VS Code
 
 ```bash
-copilot plugin marketplace add FuelMyAgent/travel-fare-finder
+copilot plugin marketplace add FuelMyAgent/fuelmyagent
 ```
 
 ```bash
-copilot plugin install travel-fare-finder@fuelmyagent-travel
+copilot plugin install travel-fare-finder@fuelmyagent
 ```
 
 In a Copilot CLI session, run `/mcp auth travel-data` to sign in to Apify. The plugin adds the skills, the seven commands, the trip-report-writer agent and the travel-data server.
@@ -166,10 +166,10 @@ In VS Code, turn on the `chat.plugins.enabled` setting, run **Chat: Install Plug
 ### Grok Build
 
 ```bash
-grok plugin install FuelMyAgent/travel-fare-finder
+grok plugin install FuelMyAgent/travel-fare-finder --trust
 ```
 
-Grok asks you to confirm that you trust the plugin; its travel-data server stays off until you do. Then open `/mcps`, select **travel-data** and press `i` to sign in to Apify.
+`--trust` confirms that you trust the plugin; without it, Grok installs nothing. Then open `/mcps`, select **travel-data** and press `i` to sign in to Apify.
 
 ### Grok Bot and Cursor
 
@@ -182,11 +182,7 @@ On grok.com you can use the Actors today without the skills: open Connectors, ad
 Needs Hermes 0.21.6 or newer, which loads Agent Plugins packages (a root `plugin.json`).
 
 ```bash
-hermes plugins install FuelMyAgent/travel-fare-finder --no-enable
-```
-
-```bash
-hermes plugins enable travel-fare-finder
+hermes plugins install FuelMyAgent/travel-fare-finder --enable
 ```
 
 The package declares the travel-data server, but Hermes signs in to a remote server only when your own configuration asks for it. Register the server under the same name with browser sign-in, so Hermes uses your Apify account for it. Run this in a terminal, not from a script, because Hermes starts the sign-in only when it can talk to you:
@@ -226,8 +222,8 @@ For the commands and the trip-report-writer subagent, copy the `opencode/command
 | Google Antigravity | `agy plugin install https://github.com/FuelMyAgent/travel-fare-finder` |
 | Kiro | Powers panel, **Add Custom Power**, **Import power from GitHub**, then `https://github.com/FuelMyAgent/travel-fare-finder` |
 | Devin (formerly Windsurf) | `devin plugins install FuelMyAgent/travel-fare-finder` |
-| Factory Droid | `droid plugin marketplace add FuelMyAgent/travel-fare-finder`, then `droid plugin install travel-fare-finder@fuelmyagent-travel --scope user` |
-| Augment (Auggie CLI) | `auggie plugin marketplace add FuelMyAgent/travel-fare-finder`, then enable the plugin in `/plugins` |
+| Factory Droid | `droid plugin marketplace add FuelMyAgent/fuelmyagent`, then `droid plugin install travel-fare-finder@fuelmyagent --scope user` |
+| Augment (Auggie CLI) | `auggie plugin marketplace add FuelMyAgent/fuelmyagent`, then enable the plugin in `/plugins` |
 | JetBrains Junie CLI | `/extensions marketplace add FuelMyAgent/travel-fare-finder`, then `/extensions install travel-fare-finder` |
 | Mistral Vibe | clone this repository into `~/.vibe/plugins/travel-fare-finder`, run `/reload-plugins`, then `/mcp login travel-data` |
 | Cline, Kilo Code, Amp, Goose and other agents that read Agent Skills | `npx skills add FuelMyAgent/travel-fare-finder` installs the skills; then add the server URL below as a remote MCP server with OAuth in that app |
