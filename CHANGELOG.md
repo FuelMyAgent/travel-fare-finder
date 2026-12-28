@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.3 (2026-12-28)
+
+- SNCF: the start fee fell from USD 0.09 to USD 0.005 per run, on every Apify plan. Five connections now cost about USD 0.07 instead of USD 0.15, and a cheapest-day scan over 7 dates about USD 0.46 instead of USD 1.05. The price table, the estimates and the cost advice use the new fee.
+- SNCF: the Actor's own limit of USD 0.25 per run now fits about 20 connections instead of 13, so the skills may ask for up to 20 in one run instead of 10. The default stays at 5.
+- For a cheapest-day scan with one run per date, Italo is now the most expensive source (about USD 0.62 for 7 dates), not SNCF.
+- Every other price was read again on Apify on 2026-12-28 and has not changed.
+
 ## 1.0.2 (2026-12-23)
 
 - Every FuelMyAgent plugin now installs from one marketplace, `FuelMyAgent/fuelmyagent`. In Claude Code it takes one command: `claude plugin install travel-fare-finder --marketplace FuelMyAgent/fuelmyagent`. The README has the new steps for the Claude app (a link opens it with the marketplace filled in), Codex, GitHub Copilot CLI, Factory Droid and Augment too. A plugin installed as `travel-fare-finder@fuelmyagent-travel` keeps working and updating. To switch, first run `claude plugin marketplace remove fuelmyagent-travel`, which removes that copy, and then the new command. The server may ask you to sign in to Apify again.
